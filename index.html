@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oz_Filigrane Entreprises – Filigrane automatique des pièces reçues</title>
+<meta name="description" content="Oz_Filigrane filigrane automatiquement les pièces d'identité et justificatifs que vos clients vous envoient, dès leur réception, sur votre propre serveur. Extension WordPress et serveur multi-projets.">
+<meta property="og:title" content="Oz_Filigrane Entreprises">
+<meta property="og:description" content="Chaque pièce reçue est filigranée dès son arrivée, avant tout enregistrement.">
+<meta property="og:site_name" content="Oz-Vitrine">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="haut">
+  <div class="conteneur">
+    <a class="marque" href="./">Oz_Filigrane <small>Entreprises</small></a>
+    <nav class="menu">
+      <a href="#editions">Éditions</a>
+      <a href="#fonctions">Fonctions</a>
+      <a href="demo.html">Démo</a>
+      <a href="#securite">Sécurité &amp; RGPD</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="installation.html">Installation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="heros">
+  <div class="conteneur">
+    <p class="surtitre">Pour les petites et les grandes entreprises</p>
+    <h1>Les pièces de vos clients filigranées dès qu'elles arrivent.</h1>
+    <p class="chapeau">Cartes d'identité, justificatifs de domicile, fiches de paie : Oz_Filigrane appose un filigrane nominatif sur chaque document reçu, avant même qu'il soit enregistré. Tout se passe sur votre serveur.</p>
+    <div class="actions">
+      <a class="bouton plein" href="#editions">Choisir mon édition</a>
+      <a class="bouton vide" href="demo.html">Essayer la démo</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="conteneur">
+    <h2>Une pièce d'identité qui fuit, c'est une usurpation possible.</h2>
+    <p class="intro">Agences immobilières, cabinets RH, assurances, banques, administrations : vous recevez chaque jour des documents sensibles. Sans filigrane, une copie volée peut resservir telle quelle.</p>
+    <div class="constat">
+      <div><h3>À la réception, pas après</h3><p>Le filigrane est posé à l'arrivée du fichier. Personne ne manipule l'original non protégé.</p></div>
+      <div><h3>Une référence unique</h3><p>Chaque dépôt porte son propre code. Si une pièce circule, vous savez d'où elle vient.</p></div>
+      <div><h3>Rien ne sort de chez vous</h3><p>Aucun document n'est envoyé à un service extérieur : le traitement se fait sur votre serveur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="editions">
+  <div class="conteneur">
+    <h2>Deux éditions, selon votre taille</h2>
+    <p class="intro">Même filigrane, même niveau de protection. Ce qui change : le nombre de circuits de réception et la façon dont les pièces vous parviennent.</p>
+    <div class="editions">
+      <article class="edition">
+        <span class="pour">TPE, PME, indépendants</span>
+        <h3>Extension WordPress</h3>
+        <p>Une page de dépôt sécurisée sur votre site WordPress, prête en quelques minutes.</p>
+        <ul>
+          <li>Installation depuis l'administration WordPress</li>
+          <li>Formulaire de dépôt ajouté par un simple code court <code>[oz_depot]</code></li>
+          <li>Liste d'objets proposés au client (dossier de location, recrutement…)</li>
+          <li>Notification par e-mail avec un lien : les pièces ne circulent jamais en pièce jointe</li>
+          <li>Suppression automatique après la durée choisie</li>
+          <li>Fonctionne sur la plupart des hébergements mutualisés</li>
+        </ul>
+        <a class="bouton vide" href="installation.html#wordpress">Voir l'installation</a>
+      </article>
+      <article class="edition">
+        <span class="pour">ETI, grands comptes, réseaux d'agences</span>
+        <h3>Serveur multi-projets</h3>
+        <p>Une application autonome avec une interface d'administration et autant de circuits de réception que vous en avez besoin.</p>
+        <ul>
+          <li>Plusieurs projets, chacun avec sa page de dépôt et son texte de filigrane</li>
+          <li>Dossiers surveillés : scanner, partage réseau, NAS… tout fichier déposé est filigrané</li>
+          <li>Réceptacles : dossier serveur, e-mail, SFTP, WebDAV / Nextcloud / ownCloud</li>
+          <li>Rangement automatique, par exemple <code>{projet}/{annee}-{mois}/{dossier}</code></li>
+          <li>Historique des traitements, relances automatiques en cas d'échec de livraison</li>
+          <li>Page de dépôt intégrable dans votre site (code iframe fourni)</li>
+        </ul>
+        <a class="bouton vide" href="installation.html#serveur">Voir l'installation</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur exemple">
+    <div class="document" aria-label="Exemple de pièce d'identité filigranée">
+      <div class="contenu"><div class="photo"></div><div class="lignes"><span></span><span></span><span></span><span></span></div></div>
+      <svg class="filigrane" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="fil" width="610" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)"><text x="0" y="28" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="rgba(21,128,61,.5)" letter-spacing=".5">REÇU PAR AGENCE DUPONT · DOSSIER 2026-0142 · 07/12/2026 · RÉF. 7F3K9QX2 ·</text></pattern></defs><rect width="600" height="380" fill="url(#fil)"/></svg>
+      <div class="ref">Réf. 7F3K9QX2 · page 1/1</div>
+    </div>
+    <div>
+      <h2>Un filigrane qui dit tout</h2>
+      <p>Le texte est répété en diagonale sur toute la page. Vous le composez librement avec des variables remplies automatiquement :</p>
+      <p><code>{societe}</code> <code>{projet}</code> <code>{objet}</code> <code>{dossier}</code> <code>{nom}</code> <code>{date}</code> <code>{ref}</code> <code>{fichier}</code></p>
+      <ol>
+        <li>Couleur, opacité, densité, taille et bandeau réglables, avec aperçu en direct.</li>
+        <li>Le document est aplati : le filigrane ne peut pas être retiré comme un calque.</li>
+        <li>Les métadonnées GPS et EXIF des photos sont supprimées.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="fonctions">
+  <div class="conteneur">
+    <h2>Ce que fait Oz_Filigrane</h2>
+    <p class="intro">Du dépôt par le client à l'arrivée dans votre outil de gestion, sans manipulation.</p>
+    <div class="fonctions">
+      <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></div><h3>Page de dépôt</h3><p>Titre, texte, objets proposés, numéro de dossier obligatoire ou non, couleur et limites de taille.</p></div>
+      <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="15" r="2"/></svg></div><h3>Dossiers surveillés</h3><p>Les fichiers posés dans un dossier (scanner, partage réseau) sont filigranés automatiquement. <em>Serveur.</em></p></div>
+      <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></div><h3>Réceptacles</h3><p>Livraison vers un dossier, un e-mail, un serveur SFTP ou un cloud WebDAV, avec bouton « Tester ». <em>Serveur.</em></p></div>
+      <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Images et PDF</h3><p>JPEG, PNG, WebP, TIFF, BMP, GIF, HEIC (photos d'iPhone) et PDF jusqu'à 50 pages.</p></div>
+      <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5l-1 4z"/><path d="M8 9h8"/></svg></div><h3>Notifications</h3><p>Vos équipes sont prévenues à chaque dépôt, par un lien et non par une pièce jointe.</p></div>
+      <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Effacement programmé</h3><p>Pièces et historique supprimés automatiquement après la durée que vous choisissez.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="conteneur">
+    <h2>Comment ça marche</h2>
+    <p class="intro">Le parcours d'une pièce, du client jusqu'à votre dossier.</p>
+    <div class="etapes">
+      <div class="etape"><h3>Le client dépose</h3><p>Sur votre page de dépôt, depuis son téléphone ou son ordinateur. Ou vous scannez la pièce au bureau.</p></div>
+      <div class="etape"><h3>Filigrane immédiat</h3><p>Le fichier est filigrané, aplati et nettoyé de ses métadonnées dès sa réception.</p></div>
+      <div class="etape"><h3>L'original disparaît</h3><p>Seule la version filigranée est conservée. L'original peut être gardé chiffré si la loi l'exige.</p></div>
+      <div class="etape"><h3>Livraison</h3><p>La pièce arrive dans le bon dossier, prête à l'emploi, et votre équipe est prévenue.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="securite">
+  <div class="conteneur">
+    <h2>Sécurité et RGPD</h2>
+    <p class="intro">Oz_Filigrane réduit les données que vous conservez, ce que demande le RGPD (minimisation et limitation de la durée de conservation).</p>
+    <div class="defile">
+    <table class="tableau">
+      <thead><tr><th>Point</th><th>Ce que fait Oz_Filigrane</th></tr></thead>
+      <tbody>
+        <tr><td>Hébergement</td><td>Sur votre serveur. Aucun document n'est transmis à Oz-Vitrine ni à un service tiers.</td></tr>
+        <tr><td>Original</td><td>Jamais conservé, sauf option « garder l'original » (chiffré) pour une obligation légale.</td></tr>
+        <tr><td>Stockage</td><td>Hors des dossiers publics, dans un emplacement protégé au nom impossible à deviner.</td></tr>
+        <tr><td>Métadonnées</td><td>Position GPS et données EXIF supprimées ; document aplati.</td></tr>
+        <tr><td>Traçabilité</td><td>Une référence unique imprimée sur chaque page.</td></tr>
+        <tr><td>Accès</td><td>Administration protégée par mot de passe, jetons anti-falsification et limitation des tentatives. Mots de passe des réceptacles chiffrés.</td></tr>
+        <tr><td>Durée</td><td>Suppression automatique des pièces et de l'historique (90 jours par défaut, réglable).</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="conteneur">
+    <h2>Tarifs</h2>
+    <p class="intro">Licence annuelle par installation, mises à jour et assistance par e-mail comprises. Prix hors taxes.</p>
+    <div class="defile">
+    <table class="tableau">
+      <thead><tr><th>Licence</th><th>Pour qui</th><th>Prix HT / an</th></tr></thead>
+      <tbody>
+        <tr><td>WordPress Essentiel</td><td>1 site WordPress, 1 page de dépôt</td><td>290 €</td></tr>
+        <tr><td>WordPress Agence</td><td>Jusqu'à 5 sites WordPress</td><td>790 €</td></tr>
+        <tr><td>Serveur Pro</td><td>1 serveur, jusqu'à 5 projets, tous les réceptacles</td><td>1 490 €</td></tr>
+        <tr><td>Serveur Entreprise</td><td>1 serveur, projets illimités, assistance prioritaire</td><td>2 990 €</td></tr>
+        <tr><td>Grand compte</td><td>Plusieurs serveurs, réseau isolé, engagement de délai</td><td>Sur devis</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 style="margin-top:40px">Services</h3>
+    <div class="defile">
+    <table class="tableau">
+      <thead><tr><th>Service</th><th>Contenu</th><th>Prix HT</th></tr></thead>
+      <tbody>
+        <tr><td>Installation WordPress</td><td>Installation à distance, réglages, page de dépôt et test</td><td>190 €</td></tr>
+        <tr><td>Installation serveur</td><td>Installation à distance, HTTPS, premier projet et premier réceptacle</td><td>590 €</td></tr>
+        <tr><td>Paramétrage avancé</td><td>Projets, dossiers surveillés, NAS, SFTP, WebDAV, intégration au site</td><td>490 € / jour</td></tr>
+        <tr><td>Formation</td><td>Prise en main de l'administration en visio (2 h)</td><td>190 €</td></tr>
+        <tr><td>Assistance prioritaire</td><td>Réponse sous 1 jour ouvré, visio incluse</td><td>+ 25 % de la licence</td></tr>
+        <tr><td>Intervention sur site</td><td>Paris et Île-de-France, hors frais de déplacement ailleurs</td><td>590 € / jour</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="margin-top:28px"><a class="bouton plein" href="mailto:ozvitrine+ozfiligranehtml@gmail.com?subject=Oz_Filigrane%20Entreprises%20-%20Demande%20de%20devis">Demander un devis</a></p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="conteneur">
+    <h2>Questions fréquentes</h2>
+    <details><summary>Quelle édition choisir ?</summary><p>Si vous avez un site WordPress et un seul circuit de réception, l'extension suffit. Si vous recevez des pièces par plusieurs canaux (site, scanner, partage réseau) ou pour plusieurs services, prenez le serveur multi-projets.</p></details>
+    <details><summary>Mes documents passent-ils par vos serveurs ?</summary><p>Non. Le filigrane est calculé sur votre propre serveur. La seule connexion vers l'extérieur sert à vérifier la clé de licence.</p></details>
+    <details><summary>Peut-on retirer le filigrane ?</summary><p>Le document est aplati : le filigrane fait partie de l'image. Le retirer reviendrait à retoucher toute la page, et la référence unique resterait visible.</p></details>
+    <details><summary>Que se passe-t-il si une livraison échoue ?</summary><p>Le serveur multi-projets réessaie automatiquement (jusqu'à 10 fois, espacées jusqu'à 6 heures), puis vous pouvez relancer à la main depuis l'historique.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="conteneur">
+    <h2>Parlons de votre besoin</h2>
+    <p class="intro">Démonstration, devis, aide à l'installation : écrivez-nous en indiquant votre activité et votre environnement (WordPress, serveur, NAS…).</p>
+    <a class="bouton plein" href="mailto:ozvitrine+ozfiligranehtml@gmail.com?subject=Oz_Filigrane%20Entreprises">ozvitrine+ozfiligranehtml@gmail.com</a>
+  </div>
+</section>
+
+<footer class="bas">
+  <div class="conteneur">
+    <div class="colonnes">
+      <div>
+        <h4>Oz_Filigrane Entreprises</h4>
+        <p>Filigrane automatique des pièces reçues, sur votre serveur.<br>Une application Oz-Vitrine.</p>
+      </div>
+      <div>
+        <h4>Ce site</h4>
+        <ul>
+          <li><a href="demo.html">Démo</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="mailto:ozvitrine+ozfiligranehtml@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Oz-Vitrine</h4>
+        <ul>
+          <li><a href="https://ozvitrine.github.io/Oz-Vitrine-SiteWeb/">Oz-Vitrine Site Web</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 Oz-Vitrine</span><span>Fait à Paris</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

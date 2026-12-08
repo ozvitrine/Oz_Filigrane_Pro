@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démo – Oz_Filigrane Entreprises</title>
+<meta name="description" content="Essayez Oz_Filigrane : déposez une pièce d'identité ou un justificatif et voyez le filigrane appliqué. Tout se passe dans votre navigateur, aucun fichier n'est envoyé.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .demo{display:grid;grid-template-columns:360px 1fr;gap:28px;align-items:start}
+  .panneau{background:var(--blanc);border:1px solid var(--trait);border-radius:var(--rayon);padding:24px}
+  .panneau h3{margin-top:0}
+  label.champ{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+  .panneau input[type=text],.panneau select{width:100%;padding:10px 12px;border:1px solid var(--trait);border-radius:8px;font:inherit;font-size:15px;background:#fff}
+  .panneau input[type=range]{width:100%}
+  .ligne{display:flex;gap:12px}
+  .ligne>div{flex:1}
+  .depot{border:2px dashed var(--vert);border-radius:12px;padding:22px;text-align:center;background:var(--vert-clair);cursor:pointer}
+  .depot.survol{background:#bbf7d0}
+  .depot p{margin:4px 0;font-size:15px}
+  .depot small{color:var(--encre-2)}
+  .bouton.petit{padding:8px 16px;font-size:14px}
+  .vues{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vue{background:var(--blanc);border:1px solid var(--trait);border-radius:var(--rayon);padding:14px}
+  .vue h4{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+  .vue .cadre{background:repeating-conic-gradient(#eee 0 25%,#fafafa 0 50%) 0 0/16px 16px;border-radius:8px;min-height:220px;display:grid;place-items:center;overflow:hidden}
+  .vue canvas,.vue img{max-width:100%;max-height:520px;display:block}
+  .vide{color:var(--encre-2);font-size:15px;padding:30px;text-align:center}
+  .bilan{margin-top:18px}
+  .bilan td.oui{color:#b91c1c;font-weight:600}
+  .bilan td.non{color:var(--vert);font-weight:600}
+  .actions-res{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .pages{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .pages button{border:1px solid var(--trait);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+  .pages button[aria-pressed=true]{background:var(--encre);color:#fff;border-color:var(--encre)}
+  .etat{font-size:14px;color:var(--encre-2);margin-top:8px;min-height:20px}
+  .bandeau-demo{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:12px 16px;font-size:15px;margin-bottom:24px}
+  @media (max-width:900px){.demo{grid-template-columns:1fr}.vues{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="haut">
+  <div class="conteneur">
+    <a class="marque" href="index.html">Oz_Filigrane <small>Entreprises</small></a>
+    <nav class="menu">
+      <a href="index.html#editions">Éditions</a>
+      <a href="index.html#fonctions">Fonctions</a>
+      <a href="demo.html" aria-current="page">Démo</a>
+      <a href="index.html#tarifs">Tarifs</a>
+      <a href="installation.html">Installation</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page" style="padding-top:40px"><div class="conteneur" style="max-width:var(--large)">
+  <h1>Essayez Oz_Filigrane</h1>
+  <p class="intro">Déposez une photo de pièce d'identité, un justificatif ou un PDF, ou utilisez notre document d'exemple. Vous voyez exactement ce que reçoit votre équipe : la pièce filigranée, aplatie et débarrassée de ses métadonnées.</p>
+  <div class="bandeau-demo"><strong>Rien n'est envoyé.</strong> Cette démonstration fonctionne entièrement dans votre navigateur : vos fichiers ne quittent pas votre appareil. Les documents produits portent la mention « Démo Oz_Filigrane ». La démo est limitée à <strong>un document d'une page par visiteur</strong> ; le document d'exemple reste utilisable sans limite.</div>
+
+  <div class="demo">
+    <aside class="panneau">
+      <h3>1. Le document</h3>
+      <div class="depot" id="depot" tabindex="0" role="button" aria-label="Choisir un fichier">
+        <p><strong>Déposez un fichier ici</strong></p>
+        <p>ou cliquez pour le choisir</p>
+        <small>JPEG, PNG, WebP ou PDF (1re page seulement)</small>
+      </div>
+      <input type="file" id="fichier" accept="image/jpeg,image/png,image/webp,application/pdf" hidden>
+      <p style="text-align:center;margin:12px 0 0"><button class="bouton vide petit" id="exemple" type="button">Utiliser le document d'exemple</button></p>
+
+      <h3 style="margin-top:28px">2. Le filigrane</h3>
+      <label class="champ" for="societe">Société qui reçoit</label>
+      <input type="text" id="societe" value="Agence Dupont">
+      <label class="champ" for="objet">Objet du dépôt</label>
+      <select id="objet">
+        <option>Dossier de location</option>
+        <option>Recrutement</option>
+        <option>Ouverture de compte</option>
+        <option>Souscription de contrat</option>
+      </select>
+      <label class="champ" for="dossier">N° de dossier</label>
+      <input type="text" id="dossier" value="2026-0142">
+      <div class="ligne">
+        <div>
+          <label class="champ" for="couleur">Couleur</label>
+          <select id="couleur">
+            <option value="21,128,61">Vert</option>
+            <option value="30,64,175">Bleu</option>
+            <option value="185,28,28">Rouge</option>
+            <option value="55,65,81">Gris</option>
+          </select>
+        </div>
+        <div>
+          <label class="champ" for="opacite">Opacité</label>
+          <input type="range" id="opacite" min="15" max="70" value="38">
+        </div>
+      </div>
+      <label class="champ" for="densite">Densité</label>
+      <input type="range" id="densite" min="1" max="5" value="3">
+      <p class="etat" id="etat"></p>
+      <p class="etat" id="quota" style="font-weight:600;color:var(--encre)"></p>
+    </aside>
+
+    <section>
+      <div class="vues">
+        <div class="vue">
+          <h4>Avant <span id="infoAvant" style="font-weight:400;color:var(--encre-2);font-size:13px"></span></h4>
+          <div class="cadre" id="cadreAvant"><p class="vide">Aucun document pour l'instant.</p></div>
+        </div>
+        <div class="vue">
+          <h4>Après <span id="infoApres" style="font-weight:400;color:var(--encre-2);font-size:13px"></span></h4>
+          <div class="cadre" id="cadreApres"><p class="vide">Le résultat filigrané s'affichera ici.</p></div>
+        </div>
+      </div>
+      <div class="pages" id="pages" hidden></div>
+
+      <div class="bilan" id="bilan" hidden>
+        <h3>Ce qui a changé</h3>
+        <div class="defile">
+        <table class="tableau">
+          <thead><tr><th>Contrôle</th><th>Avant</th><th>Après</th></tr></thead>
+          <tbody id="bilanCorps"></tbody>
+        </table>
+        </div>
+        <div class="actions-res">
+          <button class="bouton plein petit" id="telecharger" type="button">Télécharger le résultat</button>
+          <a class="bouton vide petit" href="index.html#tarifs">Voir les tarifs</a>
+          <a class="bouton vide petit" href="mailto:ozvitrine+ozfiligranehtml@gmail.com?subject=Oz_Filigrane%20Entreprises%20-%20D%C3%A9monstration">Demander une démonstration complète</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <h2 style="margin-top:64px">Dans la version installée chez vous</h2>
+  <p class="intro">Cette démo montre le cœur du traitement. Le logiciel complet fait le même travail automatiquement, à chaque dépôt, puis :</p>
+  <div class="fonctions">
+    <div class="fonction"><h3>Original supprimé</h3><p>Seule la pièce filigranée est conservée (ou l'original chiffré si la loi l'exige).</p></div>
+    <div class="fonction"><h3>Livraison automatique</h3><p>Vers un dossier, un NAS, un e-mail, un serveur SFTP ou un cloud WebDAV.</p></div>
+    <div class="fonction"><h3>Plusieurs circuits</h3><p>Pages de dépôt, scanners et dossiers surveillés, chacun avec son propre filigrane.</p></div>
+    <div class="fonction"><h3>Effacement programmé</h3><p>Pièces et historique supprimés après la durée choisie (RGPD).</p></div>
+  </div>
+</div></main>
+
+<footer class="bas">
+  <div class="conteneur">
+    <div class="colonnes">
+      <div>
+        <h4>Oz_Filigrane Entreprises</h4>
+        <p>Filigrane automatique des pièces reçues, sur votre serveur.<br>Une application Oz-Vitrine.</p>
+      </div>
+      <div>
+        <h4>Ce site</h4>
+        <ul>
+          <li><a href="demo.html">Démo</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="mailto:ozvitrine+ozfiligranehtml@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Oz-Vitrine</h4>
+        <ul>
+          <li><a href="https://ozvitrine.github.io/Oz-Vitrine-SiteWeb/">Oz-Vitrine Site Web</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 Oz-Vitrine</span><span>Fait à Paris</span></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const MAX_COTE = 2200;          // taille maximale traitée (px)
+  const MAX_PAGES = 1;
+  const CLE_QUOTA = 'ozf_demo_essai_v1';
+  // Adresse HTTPS du script quota.php (limite par adresse IP). Vide = limite par navigateur seulement.
+  const URL_QUOTA = 'https://ozbow31.pages-perso.free.fr/Oz-Filigrane-Demo/quota.php';
+
+  let source = null;              // { nom, type, octets, meta, pages:[canvas] }
+  let resultats = [];             // canvas filigranés
+  let pageActive = 0;
+  let reference = '';
+
+  // ---------- Utilitaires ----------
+  function nouvelleRef() {
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const t = new Uint8Array(8); crypto.getRandomValues(t);
+    return Array.from(t, v => alphabet[v % alphabet.length]).join('');
+  }
+  function taille(o) {
+    if (o < 1024) return o + ' o';
+    if (o < 1048576) return (o / 1024).toFixed(0) + ' Ko';
+    return (o / 1048576).toFixed(1) + ' Mo';
+  }
+  function dateFr() {
+    return new Date().toLocaleDateString('fr-FR');
+  }
+  function etat(t) { $('etat').textContent = t; }
+
+  // ---------- Limite : un document par visiteur ----------
+  function lireQuota() {
+    let v = null;
+    try { v = localStorage.getItem(CLE_QUOTA); } catch (_) {}
+    if (!v) { const m = document.cookie.match(new RegExp('(?:^|; )' + CLE_QUOTA + '=([^;]*)')); if (m) v = decodeURIComponent(m[1]); }
+    return v;
+  }
+  function consommerQuota() {
+    const v = new Date().toISOString();
+    try { localStorage.setItem(CLE_QUOTA, v); } catch (_) {}
+    document.cookie = CLE_QUOTA + '=' + encodeURIComponent(v) + '; max-age=' + (365 * 86400) + '; path=/; SameSite=Lax';
+  }
+  async function appelQuota(action) {
+    if (!URL_QUOTA) return null;
+    try {
+      const r = await fetch(URL_QUOTA + '?action=' + action, { method: action === 'consommer' ? 'POST' : 'GET', cache: 'no-store' });
+      const j = await r.json();
+      return j && typeof j.restants === 'number' ? j : null;
+    } catch (_) { return null; }   // serveur injoignable : on garde la limite du navigateur
+  }
+  function heureFr(iso) {
+    try { return new Date(iso).toLocaleString('fr-FR', { weekday: 'long', hour: '2-digit', minute: '2-digit' }); } catch (_) { return ''; }
+  }
+  function messageRefus(j) {
+    return 'Votre essai a déjà été utilisé depuis cette connexion.' + (j && j.prochain ? ' Nouvel essai possible ' + heureFr(j.prochain) + '.' : '') + ' Pour tester d\'autres documents, demandez une démonstration complète : ozvitrine+ozfiligranehtml@gmail.com';
+  }
+  function majQuota() {
+    const q = $('quota');
+    if (lireQuota() && !(source && source.perso)) q.textContent = 'Vous avez déjà utilisé votre essai avec votre propre document. Le document d\'exemple reste disponible.';
+    else if (lireQuota()) q.textContent = 'Essai en cours : vous pouvez ajuster les réglages et télécharger ce document une fois.';
+    else q.textContent = 'Il vous reste 1 essai avec votre propre document.';
+  }
+
+  // ---------- Lecture des métadonnées ----------
+  function lireMeta(buf, type) {
+    const v = new DataView(buf);
+    const res = { exif: false, gps: false, appareil: '' };
+    if (type === 'image/jpeg') {
+      let o = 2;
+      while (o + 4 < v.byteLength) {
+        if (v.getUint8(o) !== 0xFF) break;
+        const marqueur = v.getUint8(o + 1);
+        const long = v.getUint16(o + 2);
+        if (marqueur === 0xE1 && v.getUint32(o + 4) === 0x45786966) { // "Exif"
+          res.exif = true;
+          const tiff = o + 10;
+          const le = v.getUint16(tiff) === 0x4949;
+          const u16 = p => v.getUint16(p, le), u32 = p => v.getUint32(p, le);
+          const ifd = tiff + u32(tiff + 4);
+          const n = u16(ifd);
+          for (let i = 0; i < n; i++) {
+            const e = ifd + 2 + i * 12;
+            const tag = u16(e);
+            if (tag === 0x8825) res.gps = true;
+            if (tag === 0x0110 || tag === 0x010F) {
+              const nb = u32(e + 4);
+              const off = nb > 4 ? tiff + u32(e + 8) : e + 8;
+              let s = '';
+              for (let k = 0; k < nb - 1 && off + k < v.byteLength; k++) s += String.fromCharCode(v.getUint8(off + k));
+              res.appareil = (res.appareil ? res.appareil + ' ' : '') + s.trim();
+            }
+          }
+          break;
+        }
+        if (marqueur === 0xDA) break;
+        o += 2 + long;
+      }
+    } else if (type === 'image/png') {
+      let o = 8;
+      while (o + 8 < v.byteLength) {
+        const long = v.getUint32(o);
+        const nom = String.fromCharCode(v.getUint8(o+4), v.getUint8(o+5), v.getUint8(o+6), v.getUint8(o+7));
+        if (nom === 'eXIf') res.exif = true;
+        if (nom === 'IEND') break;
+        o += 12 + long;
+      }
+    } else if (type === 'image/webp') {
+      const s = new TextDecoder('latin1').decode(new Uint8Array(buf, 0, Math.min(buf.byteLength, 4096)));
+      if (s.includes('EXIF')) res.exif = true;
+    }
+    return res;
+  }
+
+  // ---------- Chargement ----------
+  function versCanvas(img, l, h) {
+    const r = Math.min(1, MAX_COTE / Math.max(l, h));
+    const c = document.createElement('canvas');
+    c.width = Math.round(l * r); c.height = Math.round(h * r);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+
+  async function chargerFichier(f) {
+    if (!f) return;
+    if (lireQuota()) { etat(''); majQuota(); $('quota').textContent = 'Votre essai a déjà été utilisé. Pour tester d\'autres documents, demandez une démonstration complète : ozvitrine+ozfiligranehtml@gmail.com'; return; }
+    const types = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+    if (!types.includes(f.type)) { etat('Format non pris en charge dans la démo : ' + (f.type || f.name)); return; }
+    if (f.size > 25 * 1048576) { etat('Fichier trop lourd pour la démo (25 Mo max.).'); return; }
+    etat('Lecture du document…');
+    const buf = await f.arrayBuffer();
+    const pages = [];
+    let meta = { exif: false, gps: false, appareil: '' };
+    if (f.type === 'application/pdf') {
+      if (!window.pdfjsLib) { etat('Le module PDF n\'a pas pu se charger. Essayez avec une image.'); return; }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      let pdf;
+      try { pdf = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise; }
+      catch (e) { etat(e && e.name === 'PasswordException' ? 'PDF protégé par mot de passe : refusé.' : 'PDF illisible.'); return; }
+      const n = Math.min(pdf.numPages, MAX_PAGES);
+      for (let i = 1; i <= n; i++) {
+        etat('Lecture de la page ' + i + ' / ' + n + '…');
+        const page = await pdf.getPage(i);
+        const vp0 = page.getViewport({ scale: 1 });
+        const echelle = Math.min(2, MAX_COTE / Math.max(vp0.width, vp0.height));
+        const vp = page.getViewport({ scale: echelle });
+        const c = document.createElement('canvas');
+        c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        pages.push(c);
+      }
+      meta.pdfPages = pdf.numPages;
+      try { const m = await pdf.getMetadata(); meta.exif = !!(m && m.info && (m.info.Author || m.info.Creator || m.info.Producer)); meta.auteur = m && m.info ? (m.info.Author || m.info.Creator || '') : ''; } catch (_) {}
+    } else {
+      meta = lireMeta(buf, f.type);
+      const url = URL.createObjectURL(f);
+      const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; })
+        .catch(() => null);
+      URL.revokeObjectURL(url);
+      if (!img) { etat('Image illisible.'); return; }
+      pages.push(versCanvas(img, img.naturalWidth, img.naturalHeight));
+    }
+    const reponse = await appelQuota('consommer');
+    if (reponse && !reponse.ok) { etat(''); consommerQuota(); $('quota').textContent = messageRefus(reponse); return; }
+    consommerQuota();
+    source = { nom: f.name, type: f.type, octets: f.size, meta, pages, perso: true, telecharge: false };
+    reference = nouvelleRef();
+    pageActive = 0;
+    traiter();
+  }
+
+  // ---------- Document d'exemple (fictif) ----------
+  function documentExemple() {
+    const c = document.createElement('canvas');
+    c.width = 1400; c.height = 880;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 1400, 880);
+    g.addColorStop(0, '#e6eef8'); g.addColorStop(1, '#f7f2e8');
+    x.fillStyle = '#ffffff'; x.fillRect(0, 0, 1400, 880);
+    x.fillStyle = g;
+    x.beginPath(); x.roundRect(30, 30, 1340, 820, 40); x.fill();
+    x.strokeStyle = '#9fb3c8'; x.lineWidth = 4; x.stroke();
+    x.fillStyle = '#1e3a5f'; x.font = 'bold 44px system-ui, sans-serif';
+    x.fillText('PIÈCE D\'IDENTITÉ — SPÉCIMEN', 80, 120);
+    x.font = '24px system-ui, sans-serif'; x.fillStyle = '#4b5d73';
+    x.fillText('Document fictif à usage de démonstration', 80, 160);
+    x.fillStyle = '#c8d4e2'; x.beginPath(); x.roundRect(80, 210, 330, 420, 20); x.fill();
+    x.fillStyle = '#a5b6ca'; x.beginPath(); x.arc(245, 360, 85, 0, Math.PI * 2); x.fill();
+    x.beginPath(); x.ellipse(245, 580, 140, 110, 0, Math.PI, 0); x.fill();
+    const champs = [['NOM', 'DUPONT'], ['PRÉNOMS', 'Marie, Claire'], ['NÉE LE', '14.03.1988'], ['À', 'EXEMPLEVILLE'], ['N° DU DOCUMENT', 'X0X0X0X0X'], ['VALABLE JUSQU\'AU', '01.01.2034']];
+    champs.forEach(([e, v], i) => {
+      const y = 240 + i * 70;
+      x.fillStyle = '#6b7c90'; x.font = '20px system-ui, sans-serif'; x.fillText(e, 470, y);
+      x.fillStyle = '#0f1f33'; x.font = 'bold 34px system-ui, sans-serif'; x.fillText(v, 470, y + 36);
+    });
+    x.fillStyle = '#0f1f33'; x.font = '26px ui-monospace, Consolas, monospace';
+    x.fillText('IDFRADUPONT<<<<<<<<<<<<<<<<<<<<<<<<<<<<<SPECIMEN', 80, 760);
+    x.fillText('X0X0X0X0X0FRA8803143F3401012<<<<<<<<<<<<<<<0', 80, 800);
+    return c;
+  }
+  function chargerExemple() {
+    const c = documentExemple();
+    source = { nom: 'specimen.png', type: 'image/png', octets: 0, meta: { exif: true, gps: true, appareil: 'Smartphone (simulé)', simule: true }, pages: [c], perso: false, telecharge: false };
+    reference = nouvelleRef();
+    pageActive = 0;
+    traiter();
+  }
+
+  // ---------- Filigrane ----------
+  function texteFiligrane() {
+    const soc = $('societe').value.trim() || 'Votre société';
+    const obj = $('objet').value;
+    const dos = $('dossier').value.trim();
+    return 'REÇU PAR ' + soc.toUpperCase() + ' · ' + obj.toUpperCase() + (dos ? ' · DOSSIER ' + dos : '') + ' · ' + dateFr() + ' · USAGE EXCLUSIF DE CE DOSSIER · RÉF. ' + reference;
+  }
+
+  function filigraner(src, numPage, total) {
+    const c = document.createElement('canvas');
+    c.width = src.width; c.height = src.height;
+    const x = c.getContext('2d');
+    x.drawImage(src, 0, 0);
+    const L = c.width, H = c.height, d = Math.hypot(L, H);
+    const rgb = $('couleur').value;
+    const op = $('opacite').value / 100;
+    const dens = +$('densite').value;
+    const taillePolice = Math.max(12, Math.round(Math.min(L, H) * 0.028));
+    const pas = taillePolice * (5.2 - dens * 0.75);
+    const texte = texteFiligrane() + '   ';
+    x.save();
+    x.translate(L / 2, H / 2);
+    x.rotate(-30 * Math.PI / 180);
+    x.font = '700 ' + taillePolice + 'px system-ui, -apple-system, "Segoe UI", sans-serif';
+    x.fillStyle = 'rgba(' + rgb + ',' + op + ')';
+    x.textBaseline = 'middle';
+    const largeurTexte = x.measureText(texte).width;
+    let ligne = 0;
+    for (let y = -d / 2; y < d / 2; y += pas, ligne++) {
+      const decalage = (ligne % 2) * largeurTexte / 2;
+      for (let xx = -d / 2 - largeurTexte + decalage; xx < d / 2; xx += largeurTexte) {
+        x.fillText(texte, xx, y);
+      }
+    }
+    x.restore();
+    // bandeau de référence
+    const hb = Math.max(22, Math.round(H * 0.035));
+    x.fillStyle = 'rgba(15,31,51,0.88)';
+    x.fillRect(0, H - hb, L, hb);
+    x.fillStyle = '#fff';
+    x.font = '600 ' + Math.round(hb * 0.48) + 'px system-ui, sans-serif';
+    x.textBaseline = 'middle';
+    x.fillText('Réf. ' + reference + ' · page ' + numPage + '/' + total + ' · ' + dateFr(), hb * 0.5, H - hb / 2);
+    const marque = 'Démo Oz_Filigrane – ozvitrine.github.io';
+    x.textAlign = 'right';
+    x.fillText(marque, L - hb * 0.5, H - hb / 2);
+    return c;
+  }
+
+  // ---------- Affichage ----------
+  function afficher() {
+    if (!source) return;
+    const a = source.pages[pageActive], r = resultats[pageActive];
+    $('cadreAvant').replaceChildren(cloneCanvas(a));
+    $('cadreApres').replaceChildren(cloneCanvas(r));
+    $('infoAvant').textContent = source.nom;
+    $('infoApres').textContent = 'Réf. ' + reference;
+    const p = $('pages');
+    if (source.pages.length > 1) {
+      p.hidden = false;
+      p.replaceChildren(...source.pages.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = 'Page ' + (i + 1);
+        b.setAttribute('aria-pressed', i === pageActive);
+        b.onclick = () => { pageActive = i; afficher(); };
+        return b;
+      }));
+    } else p.hidden = true;
+  }
+  function cloneCanvas(c) {
+    const n = document.createElement('canvas');
+    n.width = c.width; n.height = c.height;
+    n.getContext('2d').drawImage(c, 0, 0);
+    return n;
+  }
+
+  function bilan() {
+    const m = source.meta;
+    const estPdf = source.type === 'application/pdf';
+    const lignes = [
+      ['Filigrane nominatif', 'Non', 'Oui, sur toute la page', 'oui', 'non'],
+      ['Référence unique', '—', reference, '', 'non'],
+      ['Calques ou texte modifiable', estPdf ? 'Possible (PDF)' : 'Non', 'Non : document aplati', estPdf ? 'oui' : '', 'non'],
+      [estPdf ? 'Métadonnées (auteur, logiciel)' : 'Métadonnées EXIF', m.exif ? 'Présentes' + (m.appareil || m.auteur ? ' (' + (m.appareil || m.auteur) + ')' : '') : 'Absentes', 'Supprimées', m.exif ? 'oui' : '', 'non'],
+      ['Position GPS', estPdf ? '—' : (m.gps ? 'Présente' : 'Absente'), 'Supprimée', m.gps ? 'oui' : '', 'non'],
+    ];
+    if (estPdf && m.pdfPages > MAX_PAGES) lignes.push(['Pages traitées', m.pdfPages + ' pages', '1re page seulement (limite de la démo)', '', '']);
+    if (m.simule) lignes.push(['Remarque', 'Métadonnées simulées pour l\'exemple', 'Essayez avec une photo prise au téléphone', '', '']);
+    $('bilanCorps').replaceChildren(...lignes.map(([a, b, c, cb, cc]) => {
+      const tr = document.createElement('tr');
+      [a, b, c].forEach((t, i) => { const td = document.createElement('td'); td.textContent = t; if (i === 1 && cb) td.className = cb; if (i === 2 && cc) td.className = cc; tr.appendChild(td); });
+      return tr;
+    }));
+    $('bilan').hidden = false;
+  }
+
+  function traiter() {
+    if (!source) return;
+    const n = source.pages.length;
+    resultats = source.pages.map((p, i) => filigraner(p, i + 1, n));
+    afficher();
+    bilan();
+    majQuota();
+    const bt = $('telecharger');
+    if (!(source.perso && source.telecharge)) { bt.disabled = false; bt.textContent = 'Télécharger le résultat'; }
+    etat('Filigrane appliqué en local, dans votre navigateur.');
+  }
+
+  // ---------- Téléchargement ----------
+  function telecharger() {
+    if (!resultats.length) return;
+    if (source.perso && source.telecharge) { etat('Le résultat de votre essai a déjà été téléchargé.'); return; }
+    if (source.perso) { source.telecharge = true; $('telecharger').disabled = true; $('telecharger').textContent = 'Résultat téléchargé'; }
+    const base = (source.nom.replace(/\.[^.]+$/, '') || 'document') + '_filigrane_' + reference;
+    if (resultats.length > 1 || source.type === 'application/pdf') {
+      if (!window.jspdf) { etat('Le module PDF n\'a pas pu se charger.'); return; }
+      const { jsPDF } = window.jspdf;
+      let doc = null;
+      resultats.forEach((c, i) => {
+        const orient = c.width > c.height ? 'l' : 'p';
+        if (!doc) doc = new jsPDF({ orientation: orient, unit: 'px', format: [c.width, c.height], compress: true });
+        else doc.addPage([c.width, c.height], orient);
+        doc.addImage(c.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, c.width, c.height);
+      });
+      doc.setProperties({ title: 'Document filigrané – Réf. ' + reference, creator: 'Démo Oz_Filigrane' });
+      doc.save(base + '.pdf');
+    } else {
+      resultats[0].toBlob(b => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b); a.download = base + '.jpg';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }, 'image/jpeg', 0.92);
+    }
+  }
+
+  // ---------- Événements ----------
+  const depot = $('depot'), fichier = $('fichier');
+  depot.addEventListener('click', () => fichier.click());
+  depot.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fichier.click(); } });
+  fichier.addEventListener('change', () => { chargerFichier(fichier.files[0]); fichier.value = ''; });
+  ['dragenter', 'dragover'].forEach(t => depot.addEventListener(t, e => { e.preventDefault(); depot.classList.add('survol'); }));
+  ['dragleave', 'drop'].forEach(t => depot.addEventListener(t, e => { e.preventDefault(); depot.classList.remove('survol'); }));
+  depot.addEventListener('drop', e => chargerFichier(e.dataTransfer.files[0]));
+  $('exemple').addEventListener('click', chargerExemple);
+  $('telecharger').addEventListener('click', telecharger);
+  majQuota();
+  appelQuota('etat').then(j => { if (j && j.restants === 0 && !(source && source.perso)) { consommerQuota(); $('quota').textContent = messageRefus(j); } });
+  ['societe', 'dossier'].forEach(id => $(id).addEventListener('input', traiter));
+  ['objet', 'couleur', 'opacite', 'densite'].forEach(id => $(id).addEventListener('input', traiter));
+})();
+</script>
+</body>
+</html>

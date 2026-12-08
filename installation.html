@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation – Oz_Filigrane Entreprises</title>
+<meta name="description" content="Installer l'extension WordPress ou le serveur multi-projets Oz_Filigrane.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="haut">
+  <div class="conteneur">
+    <a class="marque" href="index.html">Oz_Filigrane <small>Entreprises</small></a>
+    <nav class="menu">
+      <a href="index.html#editions">Éditions</a>
+      <a href="index.html#fonctions">Fonctions</a>
+      <a href="demo.html">Démo</a>
+      <a href="index.html#securite">Sécurité &amp; RGPD</a>
+      <a href="index.html#tarifs">Tarifs</a>
+      <a href="installation.html" aria-current="page">Installation</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page"><div class="conteneur">
+<h1>Installation</h1>
+<p>Les deux éditions s'installent en quelques minutes. Vous pouvez aussi nous confier l'installation : voir les <a href="index.html#tarifs">services</a>.</p>
+
+<h2 id="wordpress">Extension WordPress</h2>
+<h3>Prérequis</h3>
+<ul>
+<li>WordPress 6.0 ou plus récent, PHP 7.4 ou plus récent.</li>
+<li>Images (JPG, PNG, WebP) : extension GD ou Imagick, présentes chez presque tous les hébergeurs.</li>
+<li>PDF : Imagick et Ghostscript. Sans eux, seules les images sont acceptées (l'extension l'indique dans ses réglages).</li>
+<li>Chiffrement des originaux : libsodium (inclus depuis PHP 7.2).</li>
+</ul>
+<h3>Étapes</h3>
+<ol>
+<li><strong>Extensions › Ajouter › Téléverser une extension</strong> : choisissez le fichier zip reçu, puis activez-la.</li>
+<li><strong>Oz_Filigrane › Réglages</strong> : nom de la société, objets proposés aux clients, adresses e-mail à prévenir.</li>
+<li>Créez une page et placez-y le code court <code>[oz_depot]</code>.</li>
+<li><strong>Oz_Filigrane › Licence</strong> : collez la clé reçue après l'achat.</li>
+</ol>
+<h3>Variantes du code court</h3>
+<ul>
+<li><code>[oz_depot objet="Dossier de location"]</code> : objet imposé, sans liste de choix.</li>
+<li><code>[oz_depot titre="Envoyez vos justificatifs"]</code> : titre affiché au-dessus du formulaire.</li>
+</ul>
+<div class="note"><strong>Cache de page :</strong> le formulaire contient un jeton de sécurité valable 24 heures. Excluez la page de dépôt de votre extension de cache (WP Rocket, LiteSpeed Cache…) pour éviter le message « La page a expiré ».</div>
+<div class="note"><strong>Serveur Nginx :</strong> ajoutez la règle suivante pour interdire l'accès direct aux pièces. L'extension vous prévient si elle est nécessaire.
+<pre><code>location ^~ /wp-content/uploads/oz-filigrane- { deny all; }</code></pre></div>
+
+<h2 id="serveur">Serveur multi-projets</h2>
+<h3>Prérequis</h3>
+<ul>
+<li>Un serveur Linux (Debian ou Ubuntu, 1 Go de mémoire suffit).</li>
+<li>Un nom de domaine qui pointe vers ce serveur, par exemple <code>depot.votre-societe.fr</code>.</li>
+</ul>
+<h3>Installation</h3>
+<p>Copiez le dossier reçu sur le serveur, puis lancez :</p>
+<pre><code>cd oz-filigrane-serveur
+sudo bash install.sh</code></pre>
+<p>Le script installe ce qui manque, demande le nom de domaine, démarre l'application avec un certificat HTTPS automatique et affiche le mot de passe administrateur initial.</p>
+<h3>Premiers réglages</h3>
+<p>Connectez-vous à <code>https://depot.votre-societe.fr/admin</code> :</p>
+<ol>
+<li><strong>Paramètres</strong> : nom de la société, serveur d'envoi d'e-mails (SMTP), nouveau mot de passe administrateur.</li>
+<li><strong>Réceptacles</strong> : créez au moins un réceptacle (dossier, e-mail, SFTP ou WebDAV) et testez-le.</li>
+<li><strong>Projets</strong> : créez un projet, cochez ses réceptacles, ajoutez ses dossiers surveillés.</li>
+<li>Envoyez à vos clients le lien <code>/d/nom-du-projet</code>, ou intégrez la page dans votre site avec le code iframe fourni sur la fiche du projet.</li>
+</ol>
+<h3>Les deux interfaces</h3>
+<table class="tableau">
+<thead><tr><th>Interface</th><th>Adresse</th><th>Pour qui</th></tr></thead>
+<tbody>
+<tr><td>Administration</td><td><code>/admin</code></td><td>Votre équipe : paramétrage et suivi</td></tr>
+<tr><td>Pages de dépôt</td><td><code>/d/nom-du-projet</code></td><td>Vos clients : une page par projet</td></tr>
+</tbody>
+</table>
+<h3>Mise à jour et sauvegarde</h3>
+<p>Sauvegardez régulièrement le dossier <code>donnees/</code> : il contient la base et la clé de chiffrement des mots de passe des réceptacles. Les mises à jour conservent ce dossier.</p>
+
+<h2>Formats acceptés</h2>
+<p>JPEG, PNG, WebP, TIFF, BMP, GIF, HEIC (photos d'iPhone) et PDF jusqu'à 50 pages. Les PDF protégés par mot de passe sont refusés. Les formats exacts dépendent des modules présents sur votre serveur pour l'extension WordPress.</p>
+
+<h2>Besoin d'aide ?</h2>
+<p>Écrivez à <a href="mailto:ozvitrine+ozfiligranehtml@gmail.com?subject=Oz_Filigrane%20Entreprises%20-%20Installation">ozvitrine+ozfiligranehtml@gmail.com</a> en précisant votre édition et votre hébergement.</p>
+
+</div></main>
+
+<footer class="bas">
+  <div class="conteneur">
+    <div class="colonnes">
+      <div>
+        <h4>Oz_Filigrane Entreprises</h4>
+        <p>Filigrane automatique des pièces reçues, sur votre serveur.<br>Une application Oz-Vitrine.</p>
+      </div>
+      <div>
+        <h4>Ce site</h4>
+        <ul>
+          <li><a href="demo.html">Démo</a></li>
+          <li><a href="installation.html">Installation</a></li>
+          <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="mailto:ozvitrine+ozfiligranehtml@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Oz-Vitrine</h4>
+        <ul>
+          <li><a href="https://ozvitrine.github.io/Oz-Vitrine-SiteWeb/">Oz-Vitrine Site Web</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 Oz-Vitrine</span><span>Fait à Paris</span></div>
+  </div>
+</footer>
+
+</body>
+</html>
