@@ -138,6 +138,8 @@ details p{margin:12px 0 0;color:var(--encre-2)}
 .sources{padding-left:20px}
 .sources li{margin-bottom:8px}
 
+.petit-plus{display:inline-block;margin-top:8px;background:var(--vert-clair);color:#14532d;border-radius:6px;padding:4px 10px;font-size:15px}
+
 /* Pied de page */
 footer.bas{background:var(--encre);color:#cbd5e1;padding:48px 0 32px;font-size:15px}
 footer.bas .colonnes{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:32px}
