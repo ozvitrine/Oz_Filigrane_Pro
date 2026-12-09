@@ -126,6 +126,18 @@ details p{margin:12px 0 0;color:var(--encre-2)}
 .page pre code{background:none;padding:0;color:inherit}
 .note{background:var(--vert-clair);border-left:4px solid var(--vert);padding:14px 18px;border-radius:8px;margin:20px 0}
 
+/* Page loi */
+.panneau-loi{background:var(--encre);color:#fff;border-radius:var(--rayon);padding:36px;text-align:center}
+.panneau-loi .gros-chiffre{font-size:40px;font-weight:800;color:#86efac;margin:0 0 8px}
+.panneau-loi p{font-size:20px;margin:0 0 12px}
+.panneau-loi .petit{font-size:15px;color:#cbd5e1;margin:0}
+.liste-pratiques{counter-reset:p;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.liste-pratiques li{counter-increment:p;background:var(--blanc);border:1px solid var(--trait);border-radius:12px;padding:18px 18px 18px 62px;position:relative;color:var(--encre-2)}
+.liste-pratiques li::before{content:counter(p);position:absolute;left:18px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--vert);color:#fff;font-weight:700;display:grid;place-items:center}
+.liste-pratiques strong{color:var(--encre)}
+.sources{padding-left:20px}
+.sources li{margin-bottom:8px}
+
 /* Pied de page */
 footer.bas{background:var(--encre);color:#cbd5e1;padding:48px 0 32px;font-size:15px}
 footer.bas .colonnes{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;margin-bottom:32px}
