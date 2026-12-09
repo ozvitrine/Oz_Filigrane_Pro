@@ -15,7 +15,8 @@
 <header class="haut">
   <div class="conteneur">
     <a class="marque" href="./">Oz_Filigrane <small>Entreprises</small></a>
-    <nav class="menu">
+    <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">☰</button>
+    <nav class="menu" id="menu">
       <a href="#editions">Éditions</a>
       <a href="#fonctions">Fonctions</a>
       <a href="demo.html">Démo</a>
@@ -78,7 +79,7 @@
         <ul>
           <li>Plusieurs projets, chacun avec sa page de dépôt et son texte de filigrane</li>
           <li>Dossiers surveillés : scanner, partage réseau, NAS… tout fichier déposé est filigrané</li>
-          <li>Réceptacles : dossier serveur, e-mail, SFTP, WebDAV / Nextcloud / ownCloud</li>
+          <li>Réceptacles : dossier serveur, NAS, SFTP, WebDAV / Nextcloud / ownCloud</li>
           <li>Rangement automatique, par exemple <code>{projet}/{annee}-{mois}/{dossier}</code></li>
           <li>Historique des traitements, relances automatiques en cas d'échec de livraison</li>
           <li>Page de dépôt intégrable dans votre site (code iframe fourni)</li>
@@ -116,7 +117,7 @@
     <div class="fonctions">
       <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></div><h3>Page de dépôt</h3><p>Titre, texte, objets proposés, numéro de dossier obligatoire ou non, couleur et limites de taille.</p></div>
       <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="15" r="2"/></svg></div><h3>Dossiers surveillés</h3><p>Les fichiers posés dans un dossier (scanner, partage réseau) sont filigranés automatiquement. <em>Serveur.</em></p></div>
-      <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></div><h3>Réceptacles</h3><p>Livraison vers un dossier, un e-mail, un serveur SFTP ou un cloud WebDAV, avec bouton « Tester ». <em>Serveur.</em></p></div>
+      <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 4v16"/></svg></div><h3>Réceptacles</h3><p>Livraison vers un dossier, un NAS, un serveur SFTP ou un cloud WebDAV, avec bouton « Tester ». <em>Serveur.</em></p></div>
       <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Images et PDF</h3><p>JPEG, PNG, WebP, TIFF, BMP, GIF, HEIC (photos d'iPhone) et PDF jusqu'à 50 pages.</p></div>
       <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5l-1 4z"/><path d="M8 9h8"/></svg></div><h3>Notifications</h3><p>Vos équipes sont prévenues à chaque dépôt, par un lien et non par une pièce jointe.</p></div>
       <div class="fonction"><div class="picto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Effacement programmé</h3><p>Pièces et historique supprimés automatiquement après la durée que vous choisissez.</p></div>
@@ -263,7 +264,7 @@
     <div class="etapes">
       <div class="etape"><h3>Le client dépose</h3><p>Sur votre page de dépôt, depuis son téléphone ou son ordinateur. Ou vous scannez la pièce au bureau.</p></div>
       <div class="etape"><h3>Filigrane immédiat</h3><p>Le fichier est filigrané, aplati et nettoyé de ses métadonnées dès sa réception.</p></div>
-      <div class="etape"><h3>L'original disparaît</h3><p>Seule la version filigranée est conservée. L'original peut être gardé chiffré si la loi l'exige.</p></div>
+      <div class="etape"><h3>L'original disparaît</h3><p>Seule la version filigranée est conservée. L'original peut être gardé chiffré si vos pratiques l'exigent.</p></div>
       <div class="etape"><h3>Livraison</h3><p>La pièce arrive dans le bon dossier, prête à l'emploi, et votre équipe est prévenue.</p></div>
     </div>
   </div>
@@ -278,7 +279,7 @@
       <thead><tr><th>Point</th><th>Ce que fait Oz_Filigrane</th></tr></thead>
       <tbody>
         <tr><td>Hébergement</td><td>Sur votre serveur. Aucun document n'est transmis à Oz-Vitrine ni à un service tiers.</td></tr>
-        <tr><td>Original</td><td>Jamais conservé, sauf option « garder l'original » (chiffré) pour une obligation légale.</td></tr>
+        <tr><td>Original</td><td>Jamais conservé, sauf option « garder l'original » (chiffré) si vos pratiques l'exigent.</td></tr>
         <tr><td>Stockage</td><td>Hors des dossiers publics, dans un emplacement protégé au nom impossible à deviner.</td></tr>
         <tr><td>Métadonnées</td><td>Position GPS et données EXIF supprimées ; document aplati.</td></tr>
         <tr><td>Traçabilité</td><td>Une référence unique imprimée sur chaque page.</td></tr>
@@ -293,15 +294,15 @@
 <section id="tarifs">
   <div class="conteneur">
     <h2>Tarifs</h2>
-    <p class="intro">Licence annuelle par installation, mises à jour et assistance par e-mail comprises. Prix hors taxes.</p>
+    <p class="intro">Licence annuelle par installation, mises à jour et assistance par e-mail comprises. TVA non applicable, art. 293 B du CGI. <a href="cgv.html">Conditions de vente</a>.</p>
     <div class="defile">
     <table class="tableau">
-      <thead><tr><th>Licence</th><th>Pour qui</th><th>Prix HT / an</th></tr></thead>
+      <thead><tr><th>Licence</th><th>Pour qui</th><th>Prix / an</th></tr></thead>
       <tbody>
-        <tr><td>WordPress Essentiel</td><td>1 site WordPress, 1 page de dépôt</td><td>290 €</td></tr>
-        <tr><td>WordPress Agence</td><td>Jusqu'à 5 sites WordPress</td><td>790 €</td></tr>
-        <tr><td>Serveur Pro</td><td>1 serveur, jusqu'à 5 projets, tous les réceptacles</td><td>1 490 €</td></tr>
-        <tr><td>Serveur Entreprise</td><td>1 serveur, projets illimités, assistance prioritaire</td><td>2 990 €</td></tr>
+        <tr><td>WordPress Essentiel</td><td>1 site WordPress, 1 page de dépôt</td><td>790 €</td></tr>
+        <tr><td>WordPress Agence</td><td>Jusqu'à 5 sites WordPress</td><td>1 290 €</td></tr>
+        <tr><td>Serveur Pro</td><td>1 serveur, jusqu'à 5 projets, tous les réceptacles</td><td>1 990 €</td></tr>
+        <tr><td>Serveur Entreprise</td><td>1 serveur, projets illimités, assistance prioritaire</td><td>3 490 €</td></tr>
         <tr><td>Grand compte</td><td>Plusieurs serveurs, réseau isolé, engagement de délai</td><td>Sur devis</td></tr>
       </tbody>
     </table>
@@ -309,7 +310,7 @@
     <h3 style="margin-top:40px">Services</h3>
     <div class="defile">
     <table class="tableau">
-      <thead><tr><th>Service</th><th>Contenu</th><th>Prix HT</th></tr></thead>
+      <thead><tr><th>Service</th><th>Contenu</th><th>Prix</th></tr></thead>
       <tbody>
         <tr><td>Installation WordPress</td><td>Installation à distance, réglages, page de dépôt et test</td><td>190 €</td></tr>
         <tr><td>Installation serveur</td><td>Installation à distance, HTTPS, premier projet et premier réceptacle</td><td>590 €</td></tr>
@@ -348,6 +349,7 @@
       <div>
         <h4>Oz_Filigrane Entreprises</h4>
         <p>Filigrane automatique des pièces reçues, sur votre serveur.<br>Une application Oz-Vitrine.</p>
+        <p><a href="tel:+33603809323">06 03 80 93 23</a><br><a href="mailto:ozvitrine+ozfiligranehtml@gmail.com">ozvitrine+ozfiligranehtml@gmail.com</a></p>
       </div>
       <div>
         <h4>Ce site</h4>
@@ -356,6 +358,8 @@
           <li><a href="pourquoi.html">Pourquoi</a></li>
           <li><a href="installation.html">Installation</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="cgv.html">Conditions de vente</a></li>
           <li><a href="mailto:ozvitrine+ozfiligranehtml@gmail.com">Contact</a></li>
         </ul>
       </div>
@@ -372,6 +376,11 @@
 
 <script>
 (function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('svg.schema').forEach(function(s){s.pauseAnimations();s.setCurrentTime(0);});}}catch(e){}})();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-bouton'),m=document.getElementById('menu');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.classList.toggle('ouvert');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');b.textContent=o?'✕':'☰';});
+m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('ouvert');b.setAttribute('aria-expanded','false');b.textContent='☰';}});})();
 </script>
 </body>
 </html>
