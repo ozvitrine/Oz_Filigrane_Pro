@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs><pattern id="r" width="44" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="44" height="44" fill="#15803d"/><rect width="17" height="44" fill="#86efac"/></pattern>
+<clipPath id="oz"><path transform="translate(45.1 372.5) scale(1.0678) translate(0.00 0) scale(0.14648 -0.14648)" d="M794 -20C1199 -20 1518 247 1518 744C1518 1242 1199 1510 794 1510C387 1510 70 1242 70 744C70 250 387 -20 794 -20ZM794 332C594 332 486 477 486 744C486 1012 594 1158 794 1158C995 1158 1102 1012 1102 744C1102 477 995 332 794 332Z"/><path transform="translate(45.1 372.5) scale(1.0678) translate(224.62 0) scale(0.14648 -0.14648)" d="M114 0H1094V306H632V312L1076 872V1118H130V812H602V806L114 222Z"/></clipPath></defs>
+<rect width="512" height="512" rx="96" fill="#0f1f33"/>
+<rect x="0" y="0" width="512" height="512" fill="url(#r)" clip-path="url(#oz)"/>
+</svg>
