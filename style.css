@@ -168,3 +168,4 @@ footer.bas .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;fo
   footer.bas .colonnes{grid-template-columns:1fr}
   section{padding:60px 0}
 }
+.tableau .bouton{padding:7px 16px;font-size:14px;white-space:nowrap}
